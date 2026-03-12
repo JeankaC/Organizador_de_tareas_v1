@@ -5,7 +5,7 @@ node_modules/
 **/node_modules/
 
 # =========================
-# BUILD / DIST
+# BUILD
 # =========================
 dist/
 build/
@@ -30,17 +30,29 @@ yarn-error.log*
 .env.production.local
 
 # =========================
+# CACHE
+# =========================
+.cache/
+.vite
+
+# =========================
+# TEST COVERAGE
+# =========================
+coverage/
+
+# =========================
 # SYSTEM FILES
 # =========================
 .DS_Store
 Thumbs.db
 
 # =========================
-# VSCODE
+# EDITORS
 # =========================
 .vscode/
 
 # =========================
-# CACHE
+# TEMP FILES
 # =========================
-.cache/
+*.tmp
+*.temp
