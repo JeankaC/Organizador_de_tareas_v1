@@ -1,39 +1,72 @@
-import { useState } from "react";
-import "./Cuerpo.css";
 import axios from "axios";
+import "./Cuerpo.css";
+import { useState } from "react";
 
 function Cuerpo() {
-  const [guardarDatos, setGuardarDatos] = useState("");
-  const [obtenerDatos, setObtenerDatos] = useState([]);
+  const [tarea, setTarea] = useState("");
+  const [lectura, setLectura] = useState([]);
 
-  //LEER TAREAS
-  const addGet = async () => {
-    const respuesta = await axios.get("http://localhost:5002");
-    setObtenerDatos(respuesta.data);
+  // LEER TAREAS
+  const cargarTareas = async () => {
+    try {
+      const respuesta = await axios.get("http://localhost:5002/");
+      setLectura(respuesta.data);
+    } catch (error) {
+      console.error("Error al cargar tareas:", error);
+    }
   };
 
-  //GUARDAR TAREAS
+  // GUARDAR TAREAS
   const addPost = async () => {
-    const respuesta = await axios.post("http://localhost:5002/tarea", {
-      tarea: guardarDatos,
-    });
-    await addGet(); //Actualiza la lista
-    alert("Datos Guardados");
+    try {
+      await axios.post("http://localhost:5002/tarea", {
+        tarea: tarea,
+      });
+
+      await cargarTareas();
+
+      setTarea("");
+
+      alert("Tarea guardada");
+    } catch (error) {
+      console.error("Error al guardar:", error);
+    }
   };
+
+  //BORRAR TAREAS
+  const deletePost = async (id) => {
+    try {
+      await axios.delete(`http://localhost:5002/tarea/${id}`);
+      setLectura(lectura.filter((lecturas) => lecturas.id !== id));
+      console.log(`Módulo con ${id} borrado exitosamente`);
+    } catch (error) {
+      console.error("Error deleting item:", err);
+    }
+  };
+
   return (
-    <div className="cuerpo">
+    <div className="Cuerpo">
       <div className="ingreso_datos">
-        <h2>Nueva Tarea</h2>
+        <h2>Tarea</h2>
+
         <input
           type="text"
-          value={guardarDatos}
-          onChange={(e) => setGuardarDatos(e.target.value)}
+          value={tarea}
+          onChange={(e) => setTarea(e.target.value)}
+          placeholder="Ingrese su tarea"
         />
+
         <button onClick={addPost}>Guardar</button>
       </div>
+
       <div className="lectura_datos">
         <ul>
-          <li>wqer</li>
+          {lectura.map((item) => (
+            <li key={item.id}>
+              {item.tarea}{" "}
+              <button onClick={() => deletePost(item.id)}>Borrar</button>
+            </li>
+          ))}
         </ul>
       </div>
     </div>
